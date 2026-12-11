@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelajarPas – Kuis Gaya Belajar</title>
+<meta name="claude:search" content="Aplikasi kuis gaya belajar BelajarPas: pengguna menjawab 8 pertanyaan, mengisi nama dan email, lalu melihat hasil gaya belajar visual, auditori, atau kinestetik beserta tips belajar. Tampilan satu kolom bernuansa buku tulis dengan warna stabilo kuning dan tinta biru. Mirip kuis kepribadian atau tes gaya belajar VAK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ramah, jelas, untuk siswa SMA & mahasiswa
+   IDEA: halaman buku catatan yang distabilo
+   PICTURE: kartu kuis itu sendiri + tiga ikon (mata, telinga, tangan)
+   COLOUR and TYPE: stabilo kuning, tinta biru tua, aksen koral; Plus Jakarta Sans
+   LAYOUT: satu kolom tenang, maks 600px, mobile-first */
+:root{color-scheme:light dark;--bg:light-dark(#fff8dc,#121a3a);--paper:light-dark(#ffffff,#1b2550);--ink:light-dark(#1d2b64,#eef1ff);--soft:light-dark(#5a6590,#aab3dc);--line:light-dark(#dfe3f3,#2e3a70);--hl:#ffd23f;--acc:light-dark(#e8553e,#ff7a63);--v:#3b6cf6;--a:#e8553e;--k:#16a37a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px}
+.wrap{max-width:600px;margin:0 auto;padding:24px 16px 48px}
+h1,h2{line-height:1.1;text-wrap:balance;margin:0 0 12px}
+.mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+.btn{appearance:none;border:0;border-radius:14px;min-height:48px;padding:12px 22px;font:700 16px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;background:var(--ink);color:var(--paper);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,32px);box-shadow:0 10px 0 -2px var(--line)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-weight:800;font-size:18px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--hl);display:grid;place-items:center;color:#1d2b64}
+.badge{margin-left:auto;font-size:13px;font-weight:600;color:var(--soft)}
+</style>
+<header class="top">
+  <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6"/></svg></span>
+  BelajarPas
+  <span class="badge">Kuis Gaya Belajar</span>
+</header>
+
+<!-- LAYAR 1: MULAI -->
+<style>
+#start h1{font-size:clamp(32px,8vw,46px)}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.ic{border-radius:16px;padding:14px 8px;text-align:center;font-weight:700;font-size:14px;color:#fff}
+.ic svg{display:block;margin:0 auto 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--soft);font-size:14px;margin:0 0 22px}
+</style>
+<section id="start" class="card">
+  <h1>Kamu paling cepat paham dengan cara <span class="mark">apa?</span></h1>
+  <p>Jawab 8 pertanyaan singkat, lalu temukan gaya belajarmu (visual, auditori, atau kinestetik) beserta tips belajar yang cocok.</p>
+  <div class="icons" aria-hidden="true">
+    <div class="ic" style="background:var(--v)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Visual</div>
+    <div class="ic" style="background:var(--a)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 9a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0"/></svg>Auditori</div>
+    <div class="ic" style="background:var(--k)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V3.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 5 16l-1.6-3a1.5 1.5 0 0 1 2.6-1.5L8 14"/></svg>Kinestetik</div>
+  </div>
+  <p class="meta"><span>⏱ ± 2 menit</span><span>8 pertanyaan</span><span>Gratis, tanpa login</span></p>
+  <button class="btn" id="btnStart">Mulai Kuis</button>
+</section>
+
+<!-- LAYAR 2: KUIS -->
+<style>
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--hl);border-right:3px solid var(--acc);transition:width .3s}
+#qText{font-size:clamp(22px,5.4vw,28px)}
+.opts{display:grid;gap:10px;margin:18px 0 20px}
+.opt{text-align:left;width:100%;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .15s,background .15s}
+.opt b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-size:14px}
+.opt:hover{border-color:var(--ink)}
+.opt.sel{border-color:var(--ink);background:light-dark(#fff3c2,#2b3670)}.opt.sel b{background:var(--hl);color:#1d2b64}
+.nav{display:flex;justify-content:space-between;gap:10px}
+</style>
+<section id="quiz" class="card hidden" aria-live="polite">
+  <div class="prog"><span id="qNum">Pertanyaan 1 dari 8</span><span id="qPct">0%</span></div>
+  <div class="bar"><i id="qBar" style="width:0"></i></div>
+  <h2 id="qText"></h2>
+  <div class="opts" id="qOpts"></div>
+  <div class="nav">
+    <button class="btn ghost" id="btnBack">← Kembali</button>
+    <button class="btn" id="btnNext" disabled>Lanjut →</button>
+  </div>
+</section>
+
+<!-- LAYAR 3: FORMULIR -->
+<style>
+#form h2{font-size:clamp(24px,6vw,30px)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=email]{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif}
+input.bad{border-color:var(--acc)}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:4px}
+.note{font-size:13px;color:var(--soft);margin:14px 0 20px}
+</style>
+<section id="form" class="card hidden">
+  <h2>Hampir selesai! 🎉</h2>
+  <p>Isi nama dan email untuk melihat hasil gaya belajarmu.</p>
+  <form id="leadForm" novalidate>
+    <label for="nama">Nama</label>
+    <input type="text" id="nama" autocomplete="name" placeholder="Contoh: Rani">
+    <div class="err" id="errNama"></div>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email" placeholder="nama@email.com">
+    <div class="err" id="errEmail"></div>
+    <p class="note">Ini versi demo: data tidak disimpan atau dikirim ke mana pun.</p>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="btnFormBack">← Ubah jawaban</button>
+      <button type="submit" class="btn">Lihat Hasil</button>
+    </div>
+  </form>
+</section>
+
+<!-- LAYAR 4: HASIL -->
+<style>
+.hero{border-radius:18px;padding:20px;color:#fff;display:flex;gap:16px;align-items:center;margin:6px 0 20px}
+.hero svg{flex:none}
+.hero small{display:block;font-weight:600;opacity:.9}
+.hero strong{font-size:clamp(28px,7vw,38px);line-height:1.05}
+.rows{display:grid;gap:10px;margin:0 0 22px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.row .t{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.row .t i{display:block;height:100%;border-radius:99px}
+.row span:last-child{text-align:right}
+.tips{padding-left:0;list-style:none;margin:10px 0 24px;display:grid;gap:10px}
+.tips li{padding:12px 14px 12px 42px;border-radius:12px;background:light-dark(#fff8dc,#232e60);position:relative}
+.tips li::before{content:"✓";position:absolute;left:14px;top:12px;font-weight:800;color:var(--k)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section id="result" class="card hidden" aria-live="polite">
+  <p id="rHello" style="margin:0;color:var(--soft);font-weight:600"></p>
+  <div class="hero" id="rHero"></div>
+  <p id="rDesc"></p>
+  <h3 style="margin:0 0 10px">Komposisi jawabanmu</h3>
+  <div class="rows" id="rRows"></div>
+  <h3 style="margin:0">Tips belajar untukmu</h3>
+  <ul class="tips" id="rTips"></ul>
+  <div class="acts"><button class="btn" id="btnRestart">Ulangi Kuis</button></div>
+</section>
+
+<!-- SIMULASI PIXEL -->
+<style>
+details.px{margin-top:22px;font-size:14px;color:var(--soft)}
+details.px summary{cursor:pointer;font-weight:600;min-height:32px}
+#pxLog{font:13px/1.6 ui-monospace,Menlo,monospace;background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+<details class="px">
+  <summary>Log event Meta Pixel (simulasi untuk demo)</summary>
+  <pre id="pxLog">Belum ada event.</pre>
+</details>
+<footer>BelajarPas adalah produk fiktif untuk keperluan tes praktik.</footer>
+</div>
+
+<script>
+{
+const QUESTIONS=[
+ {q:"Saat mempelajari materi baru, cara paling mudah kamu paham adalah…",o:[["Melihat gambar, diagram, atau video","V"],["Mendengarkan penjelasan guru atau dosen","A"],["Langsung mencoba atau mempraktikkannya","K"]]},
+ {q:"Saat harus mengingat istilah atau rumus, kamu biasanya…",o:[["Membayangkan bentuk tulisannya di kepala","V"],["Mengucapkannya berulang-ulang","A"],["Menuliskannya berkali-kali sampai hafal","K"]]},
+ {q:"Menjelang ujian, cara belajar favoritmu adalah…",o:[["Membuat mind map atau mencatat dengan stabilo warna-warni","V"],["Belajar bareng teman sambil berdiskusi","A"],["Mengerjakan banyak latihan soal","K"]]},
+ {q:"Kamu sedang mencari lokasi yang belum pernah didatangi. Kamu lebih suka…",o:[["Melihat peta atau denah","V"],["Ditunjukkan arahnya secara lisan","A"],["Langsung jalan dan mencari sendiri","K"]]},
+ {q:"Di kelas, kamu paling cepat bosan kalau…",o:[["Materinya cuma teks tanpa gambar atau slide","V"],["Tidak ada penjelasan lisan atau diskusi","A"],["Harus duduk diam terlalu lama","K"]]},
+ {q:"Saat merakit barang atau memakai aplikasi baru, kamu biasanya…",o:[["Melihat gambar atau tangkapan layar panduannya","V"],["Minta orang lain menjelaskan langkahnya","A"],["Langsung mencoba sambil mencari tahu","K"]]},
+ {q:"Di waktu senggang, kamu lebih suka…",o:[["Menonton film, melihat foto, atau menggambar","V"],["Mendengarkan musik atau podcast","A"],["Berolahraga atau membuat sesuatu","K"]]},
+ {q:"Saat mengingat kejadian lama, yang paling melekat adalah…",o:[["Wajah orang dan suasana tempatnya","V"],["Percakapan atau suara yang kamu dengar","A"],["Apa yang kamu lakukan dan rasakan saat itu","K"]]}
+];
+const STYLES={
+ V:{n:"Visual",c:"var(--v)",d:"Kamu paling mudah menyerap informasi lewat penglihatan: gambar, warna, diagram, dan tata letak membantumu memahami dan mengingat materi.",
+    t:["Ubah catatan menjadi mind map, bagan, atau tabel.","Pakai stabilo dengan kode warna, misalnya kuning untuk definisi dan hijau untuk contoh.","Tonton video penjelasan atau animasi untuk konsep yang sulit.","Duduk di depan kelas agar papan tulis dan slide terlihat jelas."],
+    i:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'},
+ A:{n:"Auditori",c:"var(--a)",d:"Kamu paling mudah belajar lewat pendengaran: penjelasan lisan, diskusi, dan suara membantumu memahami materi lebih cepat.",
+    t:["Rekam ringkasan materi dengan suaramu sendiri, lalu dengarkan ulang.","Jelaskan materi ke teman, karena mengajar adalah cara belajar terbaik bagimu.","Ikut kelompok belajar atau diskusi.","Baca catatan dengan suara pelan saat mengulang materi."],
+    i:'<path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 9a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0"/>'},
+ K:{n:"Kinestetik",c:"var(--k)",d:"Kamu paling mudah belajar dengan melakukan: praktik, gerakan, dan pengalaman langsung membuat materi lebih melekat.",
+    t:["Perbanyak latihan soal dan praktik langsung, bukan hanya membaca.","Belajar dalam sesi pendek (25 menit) dengan jeda untuk bergerak.","Gunakan benda nyata, simulasi, atau eksperimen untuk memahami konsep.","Tulis ulang poin penting dengan tangan atau buat flashcard."],
+    i:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V3.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 5 16l-1.6-3a1.5 1.5 0 0 1 2.6-1.5L8 14"/>'}
+};
+
+const $=id=>document.getElementById(id);
+const screens=["start","quiz","form","result"];
+let cur=0,answers=new Array(QUESTIONS.length).fill(null),leadSent=false;
+
+// Simulasi Meta Pixel: pada versi produksi diganti kode dasar Pixel asli (fbq)
+const pxLines=[];
+function track(type,name,params){
+  const line=`${new Date().toLocaleTimeString("id-ID")}  fbq('${type}', '${name}'${params?", "+JSON.stringify(params):""})`;
+  pxLines.push(line);$("pxLog").textContent=pxLines.join("\n");
+  console.log("[Pixel simulasi]",type,name,params||"");
+  if(typeof window.fbq==="function")window.fbq(type,name,params);
+}
+
+function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderQ(){
+  const Q=QUESTIONS[cur],n=QUESTIONS.length;
+  $("qNum").textContent=`Pertanyaan ${cur+1} dari ${n}`;
+  const done=answers.filter(a=>a!==null).length;
+  $("qPct").textContent=Math.round(done/n*100)+"%";
+  $("qBar").style.width=(done/n*100)+"%";
+  $("qText").textContent=Q.q;
+  $("qOpts").innerHTML=Q.o.map((o,i)=>`<button class="opt${answers[cur]===i?" sel":""}" data-i="${i}" aria-pressed="${answers[cur]===i}"><b>${"ABC"[i]}</b><span>${esc(o[0])}</span></button>`).join("");
+  $("btnNext").disabled=answers[cur]===null;
+  $("btnNext").textContent=cur===n-1?"Selesai →":"Lanjut →";
+  $("btnBack").style.visibility=cur===0?"hidden":"visible";
+}
+
+function next(){
+  if(answers[cur]===null)return;
+  if(cur<QUESTIONS.length-1){cur++;renderQ()}
+  else{track("trackCustom","QuizCompleted");show("form");$("nama").focus()}
+}
+
+function score(){
+  const s={V:0,A:0,K:0};
+  answers.forEach((a,i)=>{s[QUESTIONS[i].o[a][1]]++});
+  return s;
+}
+
+function renderResult(nama){
+  const s=score(),total=QUESTIONS.length;
+  const order=Object.keys(s).sort((x,y)=>s[y]-s[x]);
+  const max=s[order[0]],top=order.filter(k=>s[k]===max);
+  const main=STYLES[top[0]];
+  const label=top.map(k=>STYLES[k].n).join(" + ");
+  $("rHello").textContent=`Hai, ${nama}! Gaya belajarmu adalah…`;
+  $("rHero").style.background=main.c;
+  $("rHero").innerHTML=`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">${main.i}</svg><div><small>${top.length>1?"Kombinasi":"Dominan"}</small><strong>${esc(label)}</strong></div>`;
+  $("rDesc").textContent=top.length>1
+    ?`Skor ${label} sama kuat, jadi kamu cocok memadukan beberapa cara belajar sekaligus. Coba tips dari keduanya dan lihat mana yang paling membantu.`
+    :main.d;
+  $("rRows").innerHTML=["V","A","K"].map(k=>{const p=Math.round(s[k]/total*100);return `<div class="row"><span>${STYLES[k].n}</span><span class="t"><i style="width:${p}%;background:${STYLES[k].c}"></i></span><span>${p}%</span></div>`}).join("");
+  const tips=top.length>1?top.flatMap(k=>STYLES[k].t.slice(0,2)):main.t;
+  $("rTips").innerHTML=tips.map(t=>`<li>${esc(t)}</li>`).join("");
+  track("trackCustom","ViewResult",{gaya_belajar:label.toLowerCase()});
+}
+
+$("btnStart").addEventListener("click",()=>{cur=0;show("quiz");renderQ();track("track","ViewContent",{content_name:"Kuis Gaya Belajar"})});
+$("qOpts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  answers[cur]=+b.dataset.i;renderQ();
+  setTimeout(next,280);
+});
+$("btnNext").addEventListener("click",next);
+$("btnBack").addEventListener("click",()=>{if(cur>0){cur--;renderQ()}});
+$("btnFormBack").addEventListener("click",()=>{cur=QUESTIONS.length-1;show("quiz");renderQ()});
+
+$("leadForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nama=$("nama").value.trim(),email=$("email").value.trim();
+  let ok=true;
+  if(nama.length<2){$("errNama").textContent="Nama minimal 2 huruf.";$("nama").classList.add("bad");ok=false}
+  else{$("errNama").textContent="";$("nama").classList.remove("bad")}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("errEmail").textContent="Format email belum benar, contoh: nama@email.com";$("email").classList.add("bad");ok=false}
+  else{$("errEmail").textContent="";$("email").classList.remove("bad")}
+  if(!ok)return;
+  // Lead hanya dikirim sekali per pengisian; nama & email TIDAK ikut dikirim ke Pixel
+  if(!leadSent){track("track","Lead",{content_name:"Kuis Gaya Belajar"});leadSent=true}
+  renderResult(nama);show("result");
+});
+
+$("btnRestart").addEventListener("click",()=>{answers.fill(null);cur=0;leadSent=false;$("leadForm").reset();show("start")});
+
+track("track","PageView");
+}
+</script>
+</body>
+</html>
